@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Montrym | UI/UX Designer Portfolio</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0f;
+      color: #e0d6ff;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ===== HEADER / NAVIGATION ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(160, 120, 255, 0.25);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #c9b6ff, #9b7bff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #cbc3ff;
+      transition: 0.2s;
+      font-size: 15px;
+      letter-spacing: -0.2px;
+    }
+
+    .nav-links a:hover {
+      color: #b87cff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: #9b7bff;
+      color: #0a0a0f;
+      padding: 14px 34px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #b594ff;
+      color: #cbb9ff;
+    }
+
+    .btn-outline:hover {
+      background: #9b7bff;
+      color: #0a0a0f;
+      border-color: #9b7bff;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px -12px rgba(155, 123, 255, 0.4);
+      background: #b594ff;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    /* Разделительные линии между секциями */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(155, 123, 255, 0.5), rgba(185, 150, 255, 0.8), rgba(155, 123, 255, 0.5), transparent);
+      margin: 20px 0;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      padding: 40px 0 20px;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .hero-greeting {
+      font-size: 18px;
+      font-weight: 500;
+      color: #b78eff;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero-content h1 {
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 18px;
+      letter-spacing: -2px;
+      color: #e5d5ff;
+    }
+
+    .hero-name-large {
+      font-size: 48px;
+      font-weight: 800;
+      margin: 12px 0 8px;
+      letter-spacing: -1px;
+      background: linear-gradient(120deg, #e9dcff, #c8abff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-tagline {
+      font-size: 26px;
+      font-weight: 600;
+      color: #cbb9ff;
+      margin-bottom: 28px;
+      border-left: 5px solid #b78eff;
+      padding-left: 20px;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: #cac0f0;
+      margin-bottom: 36px;
+      max-width: 90%;
+      line-height: 1.6;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      flex: 0.85;
+      background: linear-gradient(135deg, rgba(155, 123, 255, 0.08), rgba(125, 85, 255, 0.12));
+      border-radius: 48px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid rgba(155, 123, 255, 0.4);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .avatar-icon {
+      font-size: 80px;
+      color: #b78eff;
+      margin-bottom: 16px;
+      background: rgba(155, 123, 255, 0.2);
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid rgba(155, 123, 255, 0.5);
+    }
+
+    .hero-visual h3 {
+      font-size: 24px;
+      margin-top: 12px;
+      font-weight: 700;
+      color: #e3d6ff;
+    }
+
+    .hero-visual p {
+      color: #c8b9fc;
+      margin-top: 6px;
+    }
+
+    .location-badge {
+      margin-top: 20px;
+      font-size: 14px;
+      background: rgba(155, 123, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 60px;
+      display: inline-block;
+      color: #c09aff;
+      border: 1px solid rgba(155, 123, 255, 0.4);
+    }
+
+    /* ===== WHAT'S IN MY MIND ===== */
+    .mind-section {
+      background: linear-gradient(135deg, rgba(155, 123, 255, 0.05), rgba(125, 85, 255, 0.08));
+      border-radius: 56px;
+      padding: 72px 56px;
+      margin: 30px 0 40px;
+      text-align: center;
+      border: 1px solid rgba(155, 123, 255, 0.35);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .mind-section h2 {
+      font-size: 44px;
+      font-weight: 800;
+      margin-bottom: 28px;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #e9dcff, #c5a5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .mind-text {
+      font-size: 20px;
+      line-height: 1.6;
+      color: #cdc0f5;
+      max-width: 880px;
+      margin: 0 auto 38px auto;
+      font-weight: 450;
+    }
+
+    .download-cv-btn {
+      background: #b78eff;
+      color: #0a0a0f;
+      box-shadow: 0 12px 22px -8px rgba(155, 123, 255, 0.5);
+      padding: 14px 38px;
+    }
+
+    .download-cv-btn:hover {
+      background: #cba5ff;
+      transform: translateY(-3px);
+    }
+
+    /* About Me */
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 56px;
+      align-items: flex-start;
+    }
+
+    .about-left {
+      flex: 1.2;
+    }
+
+    .about-left h3 {
+      font-size: 38px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+      color: #e9deff;
+    }
+
+    .about-left p {
+      color: #cfc4f0;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      font-size: 16px;
+    }
+
+    .personal-details {
+      background: rgba(155, 123, 255, 0.06);
+      padding: 32px;
+      border-radius: 32px;
+      border: 1px solid rgba(155, 123, 255, 0.3);
+    }
+
+    .personal-details h4 {
+      font-size: 22px;
+      margin-bottom: 24px;
+      font-weight: 700;
+      color: #c7a5ff;
+    }
+
+    .detail-item {
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(155, 123, 255, 0.2);
+      padding-bottom: 12px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .detail-label {
+      font-weight: 700;
+      width: 120px;
+      color: #c7a5ff;
+    }
+
+    .detail-value {
+      color: #ddd2ff;
+    }
+
+    /* skills & education */
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin: 50px 0 40px;
+    }
+
+    .info-card {
+      flex: 1;
+      background: rgba(155, 123, 255, 0.04);
+      border-radius: 32px;
+      padding: 36px 32px;
+      border: 1px solid rgba(155, 123, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .info-card:hover {
+      border-color: rgba(155, 123, 255, 0.5);
+      background: rgba(155, 123, 255, 0.07);
+    }
+
+    .info-card h3 {
+      font-size: 28px;
+      margin-bottom: 28px;
+      font-weight: 700;
+      color: #e2d4ff;
+    }
+
+    .info-card h3 i {
+      color: #b78eff;
+      margin-right: 12px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      background: rgba(155, 123, 255, 0.2);
+      color: #d1baff;
+      padding: 8px 20px;
+      border-radius: 40px;
+      margin: 0 8px 12px 0;
+      font-weight: 500;
+      font-size: 14px;
+      border: 1px solid rgba(155, 123, 255, 0.3);
+      transition: 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: rgba(155, 123, 255, 0.35);
+      border-color: rgba(155, 123, 255, 0.6);
+      color: #f0e6ff;
+    }
+
+    .edu-item {
+      margin-bottom: 24px;
+    }
+
+    .edu-item h4 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e2d6ff;
+    }
+
+    .edu-item p {
+      color: #c9bef0;
+      margin-top: 6px;
+    }
+
+    /* Portfolio */
+    .section-title {
+      font-size: 44px;
+      font-weight: 800;
+      margin-bottom: 56px;
+      text-align: center;
+      letter-spacing: -1px;
+      color: #e9deff;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #b78eff, #9b7bff);
+      margin: 16px auto 0;
+      border-radius: 4px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .portfolio-item {
+      background: rgba(155, 123, 255, 0.04);
+      border-radius: 32px;
+      overflow: hidden;
+      transition: 0.3s;
+      border: 1px solid rgba(155, 123, 255, 0.2);
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-8px);
+      background: rgba(155, 123, 255, 0.08);
+      border-color: rgba(155, 123, 255, 0.5);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .portfolio-img {
+      background: linear-gradient(135deg, rgba(155, 123, 255, 0.2), rgba(125, 85, 255, 0.1));
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      color: #c09eff;
+    }
+
+    .portfolio-info {
+      padding: 26px;
+    }
+
+    .portfolio-info h3 {
+      color: #e5d9ff;
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .portfolio-info p {
+      color: #cfc4f0;
+    }
+
+    /* Testimonial */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .testimonial-card {
+      background: rgba(155, 123, 255, 0.04);
+      border-radius: 36px;
+      padding: 36px;
+      border: 1px solid rgba(155, 123, 255, 0.2);
+      transition: 0.3s;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(155, 123, 255, 0.5);
+      background: rgba(155, 123, 255, 0.07);
+    }
+
+    .testimonial-text {
+      font-size: 17px;
+      font-style: normal;
+      margin-bottom: 24px;
+      color: #d4c8fa;
+      font-weight: 450;
+      line-height: 1.6;
+    }
+
+    .client-name {
+      font-weight: 800;
+      color: #c7a5ff;
+      margin-top: 12px;
+    }
+
+    /* Experience */
+    .exp-item {
+      margin-bottom: 32px;
+      border-left: 4px solid #b78eff;
+      padding-left: 28px;
+      transition: 0.2s;
+    }
+
+    .exp-item strong {
+      color: #e5d9ff;
+      font-size: 18px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .exp-item span {
+      color: #cfc4f0;
+      line-height: 1.5;
+    }
+
+    /* Blog */
+    .blog-card {
+      background: rgba(155, 123, 255, 0.04);
+      border-radius: 28px;
+      padding: 32px;
+      transition: 0.3s;
+      border: 1px solid rgba(155, 123, 255, 0.2);
+    }
+
+    .blog-card:hover {
+      background: rgba(155, 123, 255, 0.08);
+      border-color: rgba(155, 123, 255, 0.5);
+      transform: translateY(-5px);
+    }
+
+    .blog-card i {
+      color: #c09eff;
+      font-size: 32px;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .blog-card h3 {
+      color: #e5d9ff;
+      margin: 12px 0 8px;
+      font-size: 22px;
+    }
+
+    .blog-card p {
+      color: #cfc4f0;
+      line-height: 1.5;
+    }
+
+    .blog-card a {
+      color: #c09eff;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 16px;
+      font-weight: 500;
+    }
+
+    /* Contact */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 56px;
+      background: linear-gradient(135deg, rgba(155, 123, 255, 0.05), rgba(125, 85, 255, 0.08));
+      border-radius: 56px;
+      padding: 56px 52px;
+      border: 1px solid rgba(155, 123, 255, 0.35);
+    }
+
+    .contact-info, .contact-form {
+      flex: 1;
+    }
+
+    .contact-info h2 {
+      font-size: 38px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: #e9deff;
+    }
+
+    .contact-info p {
+      color: #cfc4f0;
+      margin: 20px 0;
+      line-height: 1.6;
+    }
+
+    .contact-info i {
+      color: #c7a5ff;
+      margin-right: 12px;
+      width: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 16px 22px;
+      border: 1px solid rgba(155, 123, 255, 0.3);
+      border-radius: 60px;
+      font-family: inherit;
+      background: rgba(10, 10, 15, 0.8);
+      color: #e0d6ff;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #b78eff;
+      box-shadow: 0 0 0 2px rgba(155, 123, 255, 0.25);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #7a6ea3;
+    }
+
+    textarea {
+      border-radius: 28px;
+      resize: vertical;
+    }
+
+    footer {
+      text-align: center;
+      padding: 48px 24px;
+      border-top: 1px solid rgba(155, 123, 255, 0.2);
+      margin-top: 20px;
+      color: #9b8cc9;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        padding: 0 24px;
+      }
+      .hero-content h1 {
+        font-size: 48px;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 24px;
+      }
+      .hero-desc {
+        max-width: 100%;
+      }
+      .mind-section {
+        padding: 48px 28px;
+      }
+      .section-title {
+        font-size: 36px;
+      }
+      .hero-name-large {
+        font-size: 36px;
+      }
+      .hero-tagline {
+        font-size: 20px;
+      }
+      .contact-flex {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Navigation - без кнопок сверху -->
+  <nav class="navbar">
+    <div class="logo">Montrym.</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#testimonial">Testimonial</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section>
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-greeting">✦ HELLO.</div>
+        <h1>UI/UX Designer<br>in Dewas</h1>
+        <div class="hero-name-large">My name is Montrym</div>
+        <div class="hero-tagline">& I am absolutely design addicted</div>
+        <p class="hero-desc">We can develop and design anything beyond your imagination. About our work, we don't say anything because our work speaks. For more, you can ask our clients and they will tell you how much satisfied they are with our services. So, what are you waiting for?</p>
+        <div class="btn-group">
+          <a href="#portfolio" class="btn">View Portfolio →</a>
+          <a href="#" class="btn btn-outline" id="downloadCvHero">Download CV</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="avatar-icon">
+          <i class="fas fa-paintbrush-fine"></i>
+        </div>
+        <h3>Montrym Handge</h3>
+        <p>Creative UI/UX & Graphic Designer</p>
+        <div class="location-badge">
+          <i class="fas fa-map-marker-alt"></i> Dewas, India
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- WHAT'S IN MY MIND -->
+  <div class="mind-section">
+    <h2>WHAT'S IN MY MIND</h2>
+    <div class="mind-text">
+      We can develop and design anything beyond your imagination. About our work, we don't say anything because our work speaks. For more, you can ask our clients and they will tell you how much satisfied they are with our services. So, what are you waiting for?
+    </div>
+    <a href="#" class="btn download-cv-btn" id="downloadCvMind">Download CV</a>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- About Me -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-left">
+        <h3>About Me</h3>
+        <p><strong style="color:#c7a5ff;">Hello, I'm Montrym Handge</strong> — Creative Graphic Designer & User Experience Designer based in Dewas. I create digital products in a more beautiful and usable place. This sem nibh id elit. Duis sed odio sit amet nibh vulpuate cursus a sit amet mauris. Morbi accumsan ipsum velit. Nam nec tellus a odio tincidunt.</p>
+        <div class="personal-details">
+          <h4>PERSONAL DETAILS</h4>
+          <div class="detail-item"><span class="detail-label">Full Name</span><span class="detail-value">Montrym Handge</span></div>
+          <div class="detail-item"><span class="detail-label">Location</span><span class="detail-value">Dewas, Madhya Pradesh, India</span></div>
+          <div class="detail-item"><span class="detail-label">Email</span><span class="detail-value">montrym.design@example.com</span></div>
+          <div class="detail-item"><span class="detail-label">Experience</span><span class="detail-value">5+ Years in UI/UX & Branding</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" style="background: linear-gradient(135deg, rgba(155, 123, 255, 0.06), rgba(125, 85, 255, 0.1));">
+        <i class="fas fa-smile-wink" style="font-size: 64px; color:#c09eff; margin-bottom: 16px;"></i>
+        <h3>Design Addicted</h3>
+        <p>Pixel perfect · User-first mindset</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Skills & Education -->
+  <div class="info-row" id="skills">
+    <div class="info-card">
+      <h3><i class="fas fa-code"></i> Core Skills</h3>
+      <div>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Adobe XD</span>
+        <span class="skill-tag">Photoshop</span>
+        <span class="skill-tag">Illustrator</span>
+        <span class="skill-tag">UI Research</span>
+        <span class="skill-tag">Wireframing</span>
+        <span class="skill-tag">Prototyping</span>
+        <span class="skill-tag">Design Systems</span>
+        <span class="skill-tag">HTML/CSS</span>
+      </div>
+    </div>
+    <div class="info-card" id="education">
+      <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+      <div class="edu-item"><h4>🎓 Master of Design (M.Des)</h4><p>National Institute of Design, 2018-2020</p></div>
+      <div class="edu-item"><h4>📘 Bachelor of Fine Arts</h4><p>Devi Ahilya University, Indore | 2014-2018</p></div>
+      <div class="edu-item"><h4>📌 UX Certification</h4><p>Google UX Design Certificate · 2021</p></div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <h2 class="section-title">📁 Portfolio</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item"><div class="portfolio-img"><i class="fas fa-mobile-alt fa-3x"></i></div><div class="portfolio-info"><h3>Fintech App UI</h3><p>Modern banking experience, micro-interactions.</p></div></div>
+      <div class="portfolio-item"><div class="portfolio-img"><i class="fas fa-laptop-code fa-3x"></i></div><div class="portfolio-info"><h3>EcoBrand Web</h3><p>Sustainable identity & responsive dashboard.</p></div></div>
+      <div class="portfolio-item"><div class="portfolio-img"><i class="fas fa-chart-line fa-3x"></i></div><div class="portfolio-info"><h3>Analytics Platform</h3><p>Data visualization & design system.</p></div></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Testimonial -->
+  <section id="testimonial">
+    <h2 class="section-title">✨ Client Testimonials</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card"><p class="testimonial-text">“Montrym completely redesigned our product and increased user engagement by 42%. His creativity and attention to detail are unmatched. Our clients are extremely satisfied!”</p><p class="client-name">— Riya Sharma, Product Lead</p></div>
+      <div class="testimonial-card"><p class="testimonial-text">“Working with Montrym feels like magic. He listens, understands the user, and delivers beyond expectations. Absolutely design addicted — true to his words!”</p><p class="client-name">— Karan Mehta, Founder of StudioK</p></div>
+      <div class="testimonial-card"><p class="testimonial-text">“We asked our clients, and they told us how satisfied they are. Thanks to Montrym's work, our brand recognition skyrocketed.”</p><p class="client-name">— Sneha Patil, Marketing Director</p></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Experience -->
+  <section id="experience">
+    <h2 class="section-title">💼 Experience</h2>
+    <div class="info-row" style="margin-top: 0;">
+      <div class="info-card" style="width:100%;">
+        <div class="exp-item"><strong>Senior UI/UX Designer — Design Studio Dewas</strong><span>2022 – Present · Crafting digital experiences, leading design reviews, user research.</span></div>
+        <div class="exp-item"><strong>Product Designer — Creative Agency Indore</strong><span>2020 – 2022 · Redesigned 10+ client products, improved usability metrics by 35%.</span></div>
+        <div class="exp-item"><strong>Freelance Graphic & UX Designer</strong><span>2018 – 2020 · Collaborated with global startups, brand identity & web design.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Blog -->
+  <section id="blog">
+    <h2 class="section-title">📝 Blog</h2>
+    <div class="portfolio-grid">
+      <div class="blog-card"><i class="fas fa-pen-fancy"></i><h3>Design Systems 2025</h3><p>How to scale UI libraries and keep consistency across products.</p><a href="#">Read more →</a></div>
+      <div class="blog-card"><i class="fas fa-brain"></i><h3>Psychology in UX</h3><p>Understanding cognitive load to create intuitive interfaces.</p><a href="#">Read more →</a></div>
+      <div class="blog-card"><i class="fas fa-rocket"></i><h3>Future of UI/UX</h3><p>AI-driven tools and new paradigms for designers.</p><a href="#">Read more →</a></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="contact-flex">
+      <div class="contact-info">
+        <h2>Let's Connect</h2>
+        <p>Have a project in mind or just want to say hi? I'm always excited to discuss new creative challenges.</p>
+        <p><i class="fas fa-envelope"></i> montrym.design@example.com</p>
+        <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+        <p><i class="fab fa-instagram"></i> @montrym_design</p>
+        <div style="margin-top: 40px;"><a href="#" class="btn" id="downloadCvContact" style="background:#b78eff; color:#0a0a0f;">Download CV <i class="fas fa-file-pdf"></i></a></div>
+      </div>
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-group"><input type="text" placeholder="Your Name" required></div>
+          <div class="form-group"><input type="email" placeholder="Email Address" required></div>
+          <div class="form-group"><textarea rows="4" placeholder="Tell me about your ideas..."></textarea></div>
+          <button type="submit" class="btn" style="width:100%; background:#b78eff; color:#0a0a0f;">Send Message <i class="fas fa-paper-plane"></i></button>
+        </form>
+        <p id="formFeedback" style="margin-top: 18px; font-size: 14px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Montrym Handge — UI/UX Designer based in Dewas. Design addicted, delivering beyond imagination.</p>
+    <p style="margin-top: 12px;">✨ "Our work speaks louder than words" ✨</p>
+  </footer>
+</div>
+
+<script>
+  const downloadBtns = document.querySelectorAll('#downloadCvHero, #downloadCvMind, #downloadCvContact');
+  downloadBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert("📄 Download CV: Montrym_Handge_UIUX_Designer.pdf\nThank you for your interest!");
+    });
+  });
+
+  const contactForm = document.getElementById('contactForm');
+  const feedback = document.getElementById('formFeedback');
+  if(contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      feedback.innerHTML = "✅ Thank you! I'll get back to you soon.";
+      feedback.style.color = "#b78eff";
+      contactForm.reset();
+      setTimeout(() => { feedback.innerHTML = ""; }, 4000);
+    });
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if(href && href !== '#' && href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if(target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else if(href === '#') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  const viewBtn = document.querySelector('.btn-group .btn:first-child');
+  if(viewBtn && viewBtn.getAttribute('href') === '#portfolio') {
+    viewBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+</script>
+</body>
+</html>
